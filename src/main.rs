@@ -1,31 +1,46 @@
+pub mod app;
+
+pub mod event;
+
+use std::{
+    sync::mpsc,
+    thread,
+    time::{Duration, Instant},
+};
+
+//for error check
 use color_eyre::Result;
-use crossterm::event::{self, Event, KeyCode, KeyEvent, KeyEventKind};
+
 use ratatui::{
+    DefaultTerminal, Frame,
     buffer::Buffer,
     layout::Rect,
     style::Stylize,
     symbols::border,
-    text::{Line,Text},
-    widgets::{Block,Paragraph, Widget},
-    DefaultTerminal,Frame
+    text::{Line, Text},
+    widgets::{Block, Paragraph, Widget},
 };
-use std::io;
+
+//use other files
+use event::{Event, EventHandler};
 
 fn main() -> Result<()> {
     color_eyre::install();
 
+    //construct App struct
+    let mut app = App::new();
+
+    //initialize ratatui
     let mut terminal = ratatui::init();
 
     terminal.draw(|frame| frame.render_widget("Everest", frame.area()))?;
-    loop {
+    while !app.quit {
         if let Event::Key(key) = event::read()? {
             if key.kind == KeyEventKind::Press {
                 break;
             }
         }
     }
-
-    println!("finished");
     ratatui::restore();
 
     Ok(())
@@ -34,16 +49,10 @@ fn main() -> Result<()> {
 #[derive(Debug, Default)]
 pub struct App {
     quit: bool,
+    current_path: String,
 }
 
 impl App {
-    pub fn run(&mut self, terminal: &mut DefaultTerminal) -> Result<()> {
-        while !self.quit {
-            terminal.draw(|frame| self.draw(frame))?;
-            self.handle_events()?;
-        }
-        Ok(())
-    }
 
     fn draw(&self, frame: &mut Frame) {
         frame.render_widget(self, frame.area());
@@ -61,7 +70,7 @@ impl App {
 }
 
 impl Widget for &App {
-    fn render(self, area: Rect, buf: &mut Buffer) {
-        
-    }
+    fn render(self, area: Rect, buf: &mut Buffer) {}
 }
+
+
