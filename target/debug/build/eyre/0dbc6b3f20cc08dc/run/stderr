@@ -1,0 +1,9 @@
+error[E0554]: `#![feature]` may not be used on the stable release channel
+ --> C:\Users\Tsug7\Documents\AudioPlayer-tui\TuiPlayer\target\debug\build\eyre/0dbc6b3f20cc08dc\out\probe.rs:2:5
+  |
+2 |     #![feature(error_generic_member_access)]
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0554`.

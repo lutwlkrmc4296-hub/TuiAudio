@@ -1,11 +1,23 @@
 use std::io;
-use color_eyre::Result;
-use crossterm::terminal;
+use color_eyre::{Result, eyre::Ok};
+use crossterm::event::{self, Event};
 use ratatui::{DefaultTerminal, Terminal, backend::CrosstermBackend};
 
 fn main() -> Result<()> {
 
-    ratatui::run(|terimanl| App::default().run(terminal))
+    let mut terminal = ratatui::init();
+
+    terminal.draw(|frame| frame.render_widget("Everest", frame.area()))?;
+
+    loop {
+        if let Event::Key(_) = event::read()? {
+            break;
+        }
+    }
+
+    ratatui::restore();
+
+    Ok(())
     
 }
 
@@ -18,8 +30,8 @@ impl App {
 
     pub fn run(&mut self, terminal: &mut DefaultTerminal) -> Result<()> {
         while !self.quit {
-            terminal.draw(|frame| self.draw(frame))?;
-            self.handle_events()?;
+            //terminal.draw(|frame| self.draw(frame))?;
+            //self.handle_events()?;
         }
         Ok(())
     }

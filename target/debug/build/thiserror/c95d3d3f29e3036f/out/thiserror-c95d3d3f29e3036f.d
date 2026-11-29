@@ -1,0 +1,14 @@
+C:\Users\Tsug7\Documents\AudioPlayer-tui\Tuiplayer\target\debug\build\thiserror/c95d3d3f29e3036f\out\thiserror-c95d3d3f29e3036f.d: C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\lib.rs C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\aserror.rs C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\display.rs C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\var.rs C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\private.rs C:\Users\Tsug7\Documents\AudioPlayer-tui\Tuiplayer\target\debug\build\thiserror/8fc824a4bbbae1af\out/private.rs
+
+C:\Users\Tsug7\Documents\AudioPlayer-tui\Tuiplayer\target\debug\build\thiserror/c95d3d3f29e3036f\out\libthiserror-c95d3d3f29e3036f.rlib: C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\lib.rs C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\aserror.rs C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\display.rs C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\var.rs C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\private.rs C:\Users\Tsug7\Documents\AudioPlayer-tui\Tuiplayer\target\debug\build\thiserror/8fc824a4bbbae1af\out/private.rs
+
+C:\Users\Tsug7\Documents\AudioPlayer-tui\Tuiplayer\target\debug\build\thiserror/c95d3d3f29e3036f\out\libthiserror-c95d3d3f29e3036f.rmeta: C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\lib.rs C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\aserror.rs C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\display.rs C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\var.rs C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\private.rs C:\Users\Tsug7\Documents\AudioPlayer-tui\Tuiplayer\target\debug\build\thiserror/8fc824a4bbbae1af\out/private.rs
+
+C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\lib.rs:
+C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\aserror.rs:
+C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\display.rs:
+C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\var.rs:
+C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\private.rs:
+C:\Users\Tsug7\Documents\AudioPlayer-tui\Tuiplayer\target\debug\build\thiserror/8fc824a4bbbae1af\out/private.rs:
+
+# env-dep:OUT_DIR=C:\\Users\\Tsug7\\Documents\\AudioPlayer-tui\\Tuiplayer\\target\\debug\\build\\thiserror/8fc824a4bbbae1af\\out

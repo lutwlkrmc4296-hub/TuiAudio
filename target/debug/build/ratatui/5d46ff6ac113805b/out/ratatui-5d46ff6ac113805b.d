@@ -1,0 +1,10 @@
+C:\Users\Tsug7\Documents\AudioPlayer-tui\TuiPlayer\target\debug\build\ratatui/5d46ff6ac113805b\out\ratatui-5d46ff6ac113805b.d: C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\ratatui-0.30.2\src\lib.rs C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\ratatui-0.30.2\src\prelude.rs C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\ratatui-0.30.2\src\widgets.rs C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\ratatui-0.30.2\src\widgets\stateful_widget_ref.rs C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\ratatui-0.30.2\src\widgets\widget_ref.rs C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\ratatui-0.30.2\src\init.rs
+
+C:\Users\Tsug7\Documents\AudioPlayer-tui\TuiPlayer\target\debug\build\ratatui/5d46ff6ac113805b\out\libratatui-5d46ff6ac113805b.rmeta: C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\ratatui-0.30.2\src\lib.rs C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\ratatui-0.30.2\src\prelude.rs C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\ratatui-0.30.2\src\widgets.rs C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\ratatui-0.30.2\src\widgets\stateful_widget_ref.rs C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\ratatui-0.30.2\src\widgets\widget_ref.rs C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\ratatui-0.30.2\src\init.rs
+
+C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\ratatui-0.30.2\src\lib.rs:
+C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\ratatui-0.30.2\src\prelude.rs:
+C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\ratatui-0.30.2\src\widgets.rs:
+C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\ratatui-0.30.2\src\widgets\stateful_widget_ref.rs:
+C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\ratatui-0.30.2\src\widgets\widget_ref.rs:
+C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\ratatui-0.30.2\src\init.rs:
