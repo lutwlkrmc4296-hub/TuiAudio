@@ -1,4 +1,4 @@
-//panic_hookやraw_modeなどの設定を書くファイル
+//panic_hookやraw_modeなどのスレッドを立てる。
 
 //use
 use std::{io, panic};
@@ -16,7 +16,6 @@ pub type CrosstermTerminal = ratatui::Terminal<ratatui::backend::CrosstermBacken
 use crate::{app::App, event::EventHandler};
 //----------------------------------------------
 
-
 pub struct Tui {
     terminal: CrosstermTerminal,
     pub events: EventHandler,
@@ -24,7 +23,6 @@ pub struct Tui {
 
 //ほとんどチュートリアルそのまま
 impl Tui {
-
     pub fn new(terminal: CrosstermTerminal, events: EventHandler) -> Self {
         Self { terminal, events }
     }
@@ -32,7 +30,7 @@ impl Tui {
     //panic_hookのスレッドとかをここで作る。
     pub fn enter(&mut self) -> Result<()> {
         terminal::enable_raw_mode()?;
-        execute!(io::stderr(),EnterAlternateScreen, EnableMouseCapture)?;
+        execute!(io::stderr(), EnterAlternateScreen, EnableMouseCapture)?;
 
         let panic_hook = panic::take_hook();
         panic::set_hook(Box::new(move |panic| {
@@ -43,12 +41,11 @@ impl Tui {
         self.terminal.hide_cursor()?;
         self.terminal.clear()?;
         Ok(())
-
     }
 
     fn reset() -> Result<()> {
         terminal::disable_raw_mode()?;
-        execute!(io::stderr(),LeaveAlternateScreen, DisableMouseCapture)?;
+        execute!(io::stderr(), LeaveAlternateScreen, DisableMouseCapture)?;
         Ok(())
     }
 
@@ -56,6 +53,13 @@ impl Tui {
     pub fn exit(&mut self) -> Result<()> {
         Self::reset()?;
         self.terminal.show_cursor()?;
+        Ok(())
+    }
+
+    //terminal.drawをラッピング。
+    pub fn draw(&mut self, app: &mut App) -> Result<()> {
+        //描画する内容はメソッドの中の引数に書く
+        self.terminal.draw(|frame| todo!())?;
         Ok(())
     }
 }

@@ -1,3 +1,4 @@
+//内部の状態とかを保持しておく構造体を書くファイル。
 use color_eyre::Result;
 use ratatui::Frame;
 
@@ -10,7 +11,6 @@ pub struct App {
 }
 
 impl App {
-
     fn draw(&self, frame: &mut Frame) {
         todo!()
     }
@@ -20,9 +20,7 @@ impl App {
     }
 
     pub fn new() -> Self {
-        
         Self::default()
-        
     }
 
     pub fn tick(&self) {}

@@ -1,4 +1,9 @@
-use std::{io::ErrorKind::TooManyLinks, sync::mpsc, thread, time::{Duration, Instant}};
+use std::{
+    io::ErrorKind::TooManyLinks,
+    sync::mpsc,
+    thread,
+    time::{Duration, Instant},
+};
 
 use color_eyre::{Result, eyre::Ok};
 use ratatui::crossterm::event::{self, Event as CrosstermEvent, KeyEvent, MouseEvent};
@@ -38,7 +43,6 @@ impl EventHandler {
                         .unwrap_or(tick_rate);
 
                     if event::poll(timeout).expect("unable to poll for event") {
-
                         //ここでキーの読み取り。
                         match event::read().expect("unable to read event") {
                             CrosstermEvent::Key(e) => {
@@ -53,9 +57,10 @@ impl EventHandler {
                                 //culculate
                                 todo!()
                             }
-                            CrosstermEvent::FocusGained | CrosstermEvent::FocusLost => Ok(()),// no need to deal
-                            _e => unimplemented!("{_e:#?}"),//exeption
-                        }.expect("failed to send terminal event")
+                            CrosstermEvent::FocusGained | CrosstermEvent::FocusLost => Ok(()), // no need to deal
+                            _e => unimplemented!("{_e:#?}"), //exeption
+                        }
+                        .expect("failed to send terminal event")
                     }
 
                     if last_tick.elapsed() >= tick_rate {
@@ -72,5 +77,9 @@ impl EventHandler {
             receiver,
             handler,
         }
+    }
+
+    pub fn next() -> Result<Event> {
+        todo!()
     }
 }
