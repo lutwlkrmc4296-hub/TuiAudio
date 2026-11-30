@@ -1,3 +1,4 @@
+//キー入力を受け付けるスレッドの作成
 use std::{
     io::ErrorKind::TooManyLinks,
     sync::mpsc,
@@ -64,8 +65,8 @@ impl EventHandler {
                     }
 
                     if last_tick.elapsed() >= tick_rate {
-                        //send Event::Tick event that happened nothing
-                        todo!();
+                        //no input
+                        sender.send(Event::Tick).expect("failed to send tick event");
                         last_tick = Instant::now();
                     }
                 }
