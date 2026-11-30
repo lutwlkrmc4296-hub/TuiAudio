@@ -1,7 +1,0 @@
-C:\Users\Tsug7\Documents\AudioPlayer-tui\TuiPlayer\target\debug\build\thread_local/6b62abc3a1b5c6c9\out\thread_local-6b62abc3a1b5c6c9.d: C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thread_local-1.1.10\src\lib.rs C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thread_local-1.1.10\src\cached.rs C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thread_local-1.1.10\src\thread_id.rs
-
-C:\Users\Tsug7\Documents\AudioPlayer-tui\TuiPlayer\target\debug\build\thread_local/6b62abc3a1b5c6c9\out\libthread_local-6b62abc3a1b5c6c9.rmeta: C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thread_local-1.1.10\src\lib.rs C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thread_local-1.1.10\src\cached.rs C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thread_local-1.1.10\src\thread_id.rs
-
-C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thread_local-1.1.10\src\lib.rs:
-C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thread_local-1.1.10\src\cached.rs:
-C:\Users\Tsug7\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thread_local-1.1.10\src\thread_id.rs:

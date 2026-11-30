@@ -1,4 +1,0 @@
-    Checking TuiPlayer v0.1.0 (C:\Users\Tsug7\Documents\AudioPlayer-tui\TuiPlayer)
-error: could not compile `TuiPlayer` (bin "TuiPlayer") due to 2 previous errors; 14 warnings emitted
-warning: build failed, waiting for other jobs to finish...
-error: could not compile `TuiPlayer` (bin "TuiPlayer" test) due to 2 previous errors; 14 warnings emitted
