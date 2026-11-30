@@ -15,8 +15,10 @@ pub enum Event {
 }
 
 pub struct EventHandler {
+    #[allow(dead_code)]
     sender: mpsc::Sender<Event>,
     receiver: mpsc::Receiver<Event>,
+    #[allow(dead_code)]
     handler: thread::JoinHandle<()>,
 }
 
@@ -36,6 +38,8 @@ impl EventHandler {
                         .unwrap_or(tick_rate);
 
                     if event::poll(timeout).expect("unable to poll for event") {
+
+                        //ここでキーの読み取り。
                         match event::read().expect("unable to read event") {
                             CrosstermEvent::Key(e) => {
                                 //event to deal with key pressed
