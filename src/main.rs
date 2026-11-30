@@ -2,11 +2,7 @@ pub mod app;
 
 pub mod event;
 
-use std::{
-    sync::mpsc,
-    thread,
-    time::{Duration, Instant},
-};
+use std::os::windows::io::HandleOrInvalid;
 
 //for error check
 use color_eyre::Result;
@@ -30,17 +26,11 @@ fn main() -> Result<()> {
     //construct App struct
     let mut app = App::new();
 
+    let handler = EventHandler::new(250);
+
     //initialize ratatui
     let mut terminal = ratatui::init();
 
-    terminal.draw(|frame| frame.render_widget("Everest", frame.area()))?;
-    while !app.quit {
-        if let Event::Key(key) = event::read()? {
-            if key.kind == KeyEventKind::Press {
-                break;
-            }
-        }
-    }
     ratatui::restore();
 
     Ok(())
