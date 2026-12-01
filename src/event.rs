@@ -1,12 +1,11 @@
 //キー入力を受け付けるスレッドの作成
 use std::{
-    io::ErrorKind::TooManyLinks,
     sync::mpsc,
     thread,
     time::{Duration, Instant},
 };
 
-use color_eyre::{Result, eyre::Ok};
+use color_eyre::Result;
 use ratatui::crossterm::event::{self, Event as CrosstermEvent, KeyEvent, MouseEvent};
 
 #[derive(Clone, Copy, Debug)]
@@ -36,6 +35,7 @@ impl EventHandler {
             let sender = sender.clone();
 
             //ratatuiチュートリアルからそのままパクってきた。
+            //キー入力スレッド
             thread::spawn(move || {
                 let mut last_tick = Instant::now();
                 loop {
@@ -46,21 +46,17 @@ impl EventHandler {
                     if event::poll(timeout).expect("unable to poll for event") {
                         //ここでキーの読み取り。
                         match event::read().expect("unable to read event") {
-                            //それぞれのEventに送る。
                             CrosstermEvent::Key(e) => {
-                                //event to deal with key pressed
-                                todo!()
+                                if e.kind == event::KeyEventKind::Press {
+                                    sender.send(Event::Key(e))
+                                } else {
+                                    Ok(()) // ignore KeyEventKind::Release on windows
+                                }
                             }
-                            CrosstermEvent::Mouse(e) => {
-                                //event to deal with Mouse move or mouse click
-                                todo!()
-                            }
-                            CrosstermEvent::Resize(w, h) => {
-                                //culculate
-                                todo!()
-                            }
-                            CrosstermEvent::FocusGained | CrosstermEvent::FocusLost => Ok(()), // no need to deal
-                            _e => unimplemented!("{_e:#?}"), //exeption
+                            CrosstermEvent::Mouse(e) => sender.send(Event::Mouse(e)),
+                            CrosstermEvent::Resize(w, h) => sender.send(Event::Resize(w, h)),
+                            CrosstermEvent::FocusGained | CrosstermEvent::FocusLost => Ok(()), // ignore focus change events
+                            _e => unimplemented!("{_e:#?}"),
                         }
                         .expect("failed to send terminal event")
                     }
@@ -81,7 +77,7 @@ impl EventHandler {
         }
     }
 
-    pub fn next() -> Result<Event> {
-        todo!()
+    pub fn next(&self) -> Result<Event> {
+        Ok(self.receiver.recv()?)
     }
 }

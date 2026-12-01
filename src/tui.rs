@@ -64,7 +64,5 @@ impl Tui {
         Ok(())
     }
 
-    pub fn render(app: &mut App, frame: &mut Frame){
-
-    }
+    pub fn render(app: &mut App, frame: &mut Frame) {}
 }

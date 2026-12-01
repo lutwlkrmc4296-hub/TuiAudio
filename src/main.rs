@@ -11,16 +11,9 @@ pub mod ui;
 //use crates
 use color_eyre::Result;
 use ratatui::{
-    DefaultTerminal, Terminal,
+    Terminal,
     backend::CrosstermBackend,
-    buffer::Buffer,
-    layout::Rect,
-    style::Stylize,
-    symbols::border,
-    text::{Line, Text},
-    widgets::{Block, Paragraph, Widget},
 };
-use std::io::stderr;
 
 //use other files
 use app::App;
@@ -47,10 +40,18 @@ fn main() -> Result<()> {
         //描画内容は別で
         tui.draw(&mut app)?;
 
+        match tui.events.next()? {
+            Event::Tick => {}
+            Event::Key(key_event) => todo!(),
+            Event::Mouse(_) => {}
+            Event::Resize(_, _) => {}
+        }
+
         //processing for each enum Event
 
         //match tui.events.next()? {}
     }
 
+    tui.exit()?;
     Ok(())
 }
