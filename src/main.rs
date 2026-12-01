@@ -13,10 +13,7 @@ pub mod action;
 //use crates
 
 use color_eyre::Result;
-use ratatui::{
-    Terminal,
-    backend::CrosstermBackend,
-};
+use ratatui::{Terminal, backend::CrosstermBackend};
 
 //use other files
 use app::App;
@@ -39,7 +36,6 @@ fn main() -> Result<()> {
     tui.enter()?;
 
     while !app.quit {
-
         //描画実行
         tui.draw(&mut app)?;
 
@@ -49,10 +45,6 @@ fn main() -> Result<()> {
             Event::Mouse(_) => {}
             Event::Resize(_, _) => {}
         }
-
-        //processing for each enum Event
-
-        //match tui.events.next()? {}
     }
 
     tui.exit()?;
