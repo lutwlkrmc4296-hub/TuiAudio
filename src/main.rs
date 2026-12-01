@@ -7,8 +7,11 @@ pub mod tui;
 
 pub mod ui;
 
-//-------------------
+pub mod action;
+
+//------------------------------------
 //use crates
+
 use color_eyre::Result;
 use ratatui::{
     Terminal,
@@ -36,13 +39,13 @@ fn main() -> Result<()> {
     tui.enter()?;
 
     while !app.quit {
+
         //描画実行
-        //描画内容は別で
         tui.draw(&mut app)?;
 
         match tui.events.next()? {
             Event::Tick => {}
-            Event::Key(key_event) => todo!(),
+            Event::Key(key_event) => action::action(&mut app, key_event),
             Event::Mouse(_) => {}
             Event::Resize(_, _) => {}
         }
