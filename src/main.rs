@@ -5,6 +5,8 @@ pub mod event;
 
 pub mod tui;
 
+pub mod ui;
+
 //-------------------
 //use crates
 use color_eyre::Result;

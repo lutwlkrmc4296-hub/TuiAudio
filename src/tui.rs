@@ -1,9 +1,10 @@
 //panic_hookやraw_modeなどのスレッドを立てる。
+//処理のラッピングもここに書く。
 
 //use
 use std::{io, panic};
 
-use color_eyre::Result;
+use color_eyre::{Result, config::Frame};
 
 use ratatui::crossterm::{
     event::{DisableMouseCapture, EnableMouseCapture},
@@ -13,7 +14,7 @@ use ratatui::crossterm::{
 
 pub type CrosstermTerminal = ratatui::Terminal<ratatui::backend::CrosstermBackend<std::io::Stderr>>;
 
-use crate::{app::App, event::EventHandler};
+use crate::{app::App, event::EventHandler, ui};
 //----------------------------------------------
 
 pub struct Tui {
@@ -58,8 +59,12 @@ impl Tui {
 
     //terminal.drawをラッピング。
     pub fn draw(&mut self, app: &mut App) -> Result<()> {
-        //描画する内容はメソッドの中の引数に書く
-        self.terminal.draw(|frame| todo!())?;
+        //
+        self.terminal.draw(|frame| ui::render(app, frame))?;
         Ok(())
+    }
+
+    pub fn render(app: &mut App, frame: &mut Frame){
+
     }
 }
