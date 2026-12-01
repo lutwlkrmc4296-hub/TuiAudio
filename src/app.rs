@@ -2,6 +2,7 @@
 use color_eyre::Result;
 use ratatui::Frame;
 
+
 #[derive(Debug, Default)]
 pub struct App {
     pub quit: bool,
@@ -11,17 +12,14 @@ pub struct App {
 }
 
 impl App {
-    fn draw(&self, frame: &mut Frame) {
-        todo!()
-    }
-
-    fn handle_events(&mut self) -> Result<()> {
-        todo!()
-    }
 
     pub fn new() -> Self {
         Self::default()
     }
 
     pub fn tick(&self) {}
+
+    pub fn quit(&mut self) {
+        self.quit = true;
+     }
 }
