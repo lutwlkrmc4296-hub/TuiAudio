@@ -4,7 +4,7 @@
 //use
 use std::{io, panic};
 
-use color_eyre::{Result, config::Frame};
+use color_eyre::Result;
 
 use ratatui::crossterm::{
     event::{DisableMouseCapture, EnableMouseCapture},
@@ -63,6 +63,4 @@ impl Tui {
         self.terminal.draw(|frame| ui::render(app, frame))?;
         Ok(())
     }
-
-    pub fn render(app: &mut App, frame: &mut Frame) {}
 }

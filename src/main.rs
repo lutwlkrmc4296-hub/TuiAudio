@@ -24,7 +24,7 @@ use event::{Event, EventHandler};
 use tui::Tui;
 
 fn main() -> Result<()> {
-    color_eyre::install();
+    color_eyre::install()?;
 
     //construct App struct
     let mut app = App::new();
