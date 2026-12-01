@@ -46,6 +46,7 @@ impl EventHandler {
                     if event::poll(timeout).expect("unable to poll for event") {
                         //ここでキーの読み取り。
                         match event::read().expect("unable to read event") {
+                            //それぞれのEventに送る。
                             CrosstermEvent::Key(e) => {
                                 //event to deal with key pressed
                                 todo!()

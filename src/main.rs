@@ -9,8 +9,8 @@ pub mod tui;
 //use crates
 use color_eyre::Result;
 use ratatui::{
-    DefaultTerminal, Frame, Terminal,
-    backend::{self, CrosstermBackend},
+    DefaultTerminal, Terminal,
+    backend::{CrosstermBackend},
     buffer::Buffer,
     layout::Rect,
     style::Stylize,
@@ -41,10 +41,12 @@ fn main() -> Result<()> {
     tui.enter()?;
 
     while !app.quit {
+        //描画実行
+        //描画内容は別で
         tui.draw(&mut app)?;
 
         //processing for each enum Event
-        
+
         //match tui.events.next()? {}
     }
 
