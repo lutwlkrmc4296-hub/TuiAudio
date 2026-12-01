@@ -10,7 +10,7 @@ pub mod tui;
 use color_eyre::Result;
 use ratatui::{
     DefaultTerminal, Terminal,
-    backend::{CrosstermBackend},
+    backend::CrosstermBackend,
     buffer::Buffer,
     layout::Rect,
     style::Stylize,
