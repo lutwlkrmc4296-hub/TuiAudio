@@ -1,7 +1,6 @@
 //内部の状態とかを保持しておく構造体
-use color_eyre::{Result, eyre::Ok};
 use dirs::audio_dir;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
 #[derive(Debug, Default)]
 pub struct App {
@@ -33,10 +32,9 @@ impl App {
         self.quit = true;
     }
 
-    pub fn back_dir(&mut self) -> Result<PathBuf> {
-        match self.current_dir.parent() {
-            Some(parent) => Ok(parent.to_path_buf()),
-            None => Ok(self.current_dir.to_path_buf()),
+    pub fn back_dir(&mut self) {
+        if let Some(parent) = self.current_dir.parent() {
+            self.current_dir = parent.to_path_buf();
         }
     }
 }
