@@ -2,7 +2,7 @@
 use dirs::audio_dir;
 use std::path::{Path, PathBuf};
 
-#[derive(Debug, Default)]
+#[derive(Default)]
 pub struct App {
     pub quit: bool,
 
@@ -15,6 +15,7 @@ pub struct App {
     //enterを押して現在再生しているファイル
     pub playing_file: Option<PathBuf>,
 
+    //current_dirのファイル情報
     pub files: Vec<PathBuf>,
 }
 
@@ -25,7 +26,7 @@ impl App {
             current_dir: audio_dir().unwrap_or_else(|| dirs::home_dir().unwrap()),
             selected_file: None,
             playing_file: None,
-            files: vec![],
+            files: App::get_pathes(&audio_dir().unwrap_or_else(|| dirs::home_dir().unwrap())),
         }
     }
 
@@ -41,9 +42,7 @@ impl App {
         }
     }
 
-    pub fn get_pathes(&mut self) -> Vec<PathBuf> {
-        let path: &Path = &self.current_dir;
-
+    pub fn get_pathes(path: &Path) -> Vec<PathBuf> {
         let mut files: Vec<PathBuf> = vec![];
 
         for entry in path.read_dir().expect("read_dir call failed").flatten() {
