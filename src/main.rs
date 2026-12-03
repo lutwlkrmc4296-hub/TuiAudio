@@ -30,6 +30,7 @@ fn main() -> Result<()> {
     let backend = CrosstermBackend::new(std::io::stderr());
     let terminal = Terminal::new(backend)?;
     let events = EventHandler::new(250);
+
     let mut tui = Tui::new(terminal, events);
 
     //set panic_hook and raw_mode
