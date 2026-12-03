@@ -1,6 +1,6 @@
 //内部の状態とかを保持しておく構造体
 use dirs::audio_dir;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 #[derive(Debug, Default)]
 pub struct App {
@@ -14,6 +14,8 @@ pub struct App {
 
     //enterを押して現在再生しているファイル
     pub playing_file: Option<PathBuf>,
+
+    pub files: Vec<PathBuf>,
 }
 
 impl App {
@@ -23,6 +25,7 @@ impl App {
             current_dir: audio_dir().unwrap_or_else(|| dirs::home_dir().unwrap()),
             selected_file: None,
             playing_file: None,
+            files: vec![],
         }
     }
 
@@ -36,5 +39,17 @@ impl App {
         if let Some(parent) = self.current_dir.parent() {
             self.current_dir = parent.to_path_buf();
         }
+    }
+
+    pub fn get_pathes(&mut self) -> Vec<PathBuf> {
+        let path: &Path = &self.current_dir;
+
+        let mut files: Vec<PathBuf> = vec![];
+
+        for entry in path.read_dir().expect("read_dir call failed").flatten() {
+            files.push(entry.path());
+        }
+
+        files
     }
 }
