@@ -33,6 +33,10 @@ fn main() -> Result<()> {
 
     let mut tui = Tui::new(terminal, events);
 
+    //ソートするタイミングがわからん
+    //初期化するとき、更新するときにソートするかも
+    app.sort();
+
     //set panic_hook and raw_mode
     tui.enter()?;
 
@@ -41,6 +45,7 @@ fn main() -> Result<()> {
         tui.draw(&mut app)?;
 
         match tui.events.next()? {
+            //キーの入力以外受け付けない。
             Event::Tick => {}
             Event::Key(key_event) => action::action(&mut app, key_event),
             Event::Mouse(_) => {}

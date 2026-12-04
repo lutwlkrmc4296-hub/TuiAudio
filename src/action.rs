@@ -11,6 +11,12 @@ pub fn action(app: &mut App, key_event: KeyEvent) {
         KeyCode::Char('h') => {
             app.back_dir();
         }
+        KeyCode::Char('j') => {
+            app.down_select();
+        }
+        KeyCode::Char('k') => {
+            app.up_select();
+        }
         _ => {}
     };
 }
