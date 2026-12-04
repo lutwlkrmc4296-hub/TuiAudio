@@ -3,5 +3,5 @@ use ratatui::Frame;
 use crate::app::App;
 
 pub fn render(_app: &mut App, frame: &mut Frame) {
-    frame.render_widget("aeiou", frame.area())
+    frame.render_widget("", frame.area())
 }

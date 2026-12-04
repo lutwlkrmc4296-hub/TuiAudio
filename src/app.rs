@@ -4,9 +4,12 @@ use std::path::{Path, PathBuf};
 
 #[derive(Default)]
 pub struct App {
+    //appの変数をアプリ内で変更出来たら面白そう。
+    //マイクラのコマンド的な。
+
+    //manage loop continue
     pub quit: bool,
 
-    //開いてるディレクトリ
     pub current_dir: PathBuf,
 
     //カーソルを合わせてるファイル
@@ -15,7 +18,7 @@ pub struct App {
     //enterを押して現在再生しているファイル
     pub playing_file: Option<PathBuf>,
 
-    //current_dirのファイル情報
+    //current_dirのファイルパスをまとめとくやつ
     pub files: Vec<PathBuf>,
 }
 
@@ -45,8 +48,11 @@ impl App {
     pub fn enter_dir(&mut self) {
         if self.files[self.selected_file].is_file() {
             //play
+            //情報を流し込むようなデザインにしたい。案はない。
+            //パイプから名前を入れて表示する的な?
             todo!()
         } else if self.files[self.selected_file].is_dir() {
+            //move directory
             todo!()
         } else {
             unimplemented!()
@@ -54,7 +60,6 @@ impl App {
     }
 
     pub fn get_pathes(path: &Path) -> Vec<PathBuf> {
-        //ディレクトリとファイルの区別の処理とかどうしよ
         let mut files: Vec<PathBuf> = vec![];
 
         //std::path::PathBufのdocsにあるread_dirのexampleそのまんま
@@ -71,7 +76,6 @@ impl App {
         self.files.sort();
     }
 
-    //状態を変化させる処理をapp.rsに、それ以外はtui.rsに書く
     pub fn down_select(&mut self) {
         if self.selected_file > self.files.len() {
             self.selected_file = self.files.len();

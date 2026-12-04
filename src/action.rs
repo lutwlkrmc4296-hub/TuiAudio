@@ -17,6 +17,9 @@ pub fn action(app: &mut App, key_event: KeyEvent) {
         KeyCode::Char('k') => {
             app.up_select();
         }
+        KeyCode::Char('l') => {
+            app.enter_dir();
+        }
         _ => {}
     };
 }
