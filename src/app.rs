@@ -93,10 +93,22 @@ impl App {
         let mut files: Vec<PathBuf> = vec![];
 
         //std::path::PathBufのdocsにあるread_dirのexampleそのまんま
+
         for entry in path.read_dir().expect("read_dir call failed").flatten() {
-            files.push(entry.path());
+            let p = entry.path();
+            if p.is_dir() || App::is_audio(&p) {
+                files.push(entry.path());
+            }
         }
         files
+    }
+
+    fn is_audio(path: &Path) -> bool {
+        //made by claude
+        path.extension()
+            .and_then(|e| e.to_str())
+            .map(|e| e.eq_ignore_ascii_case("wav") || e.eq_ignore_ascii_case("m4a"))
+            .unwrap_or(false)
     }
 
     pub fn sort(&mut self) {
@@ -106,7 +118,7 @@ impl App {
 
     pub fn down_select(&mut self) {
         if self.selected_file > self.files.len() - 1 {
-            self.selected_file = self.files.len();
+            self.selected_file = self.files.len() - 1;
         } else {
             self.selected_file += 1;
         }
