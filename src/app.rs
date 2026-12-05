@@ -52,7 +52,7 @@ impl App {
             .map(|p| {
                 let name = App::path_to_name(p);
                 if p.is_dir() {
-                    format!("{}/", name)
+                    format!("/{}", name)
                 } else {
                     name
                 }
@@ -69,6 +69,7 @@ impl App {
     pub fn back_dir(&mut self) {
         if let Some(parent) = self.current_dir.parent() {
             self.current_dir = parent.to_path_buf();
+            self.move_dir();
         }
     }
 
@@ -82,11 +83,18 @@ impl App {
         } else if self.files[self.selected_file].is_dir() {
             //move directory
 
-            self.files = App::get_pathes(&self.current_dir);
-            self.display = App::make_display(&self.files);
+            self.current_dir = self.files[self.selected_file].clone(); //なぜかcloneが必要
+            self.move_dir();
         } else {
             unimplemented!()
         }
+    }
+
+    fn move_dir(&mut self) {
+        self.selected_file = 0;
+        self.files = App::get_pathes(&self.current_dir);
+        self.sort();
+        self.display = App::make_display(&self.files.clone());
     }
 
     pub fn get_pathes(path: &Path) -> Vec<PathBuf> {
@@ -117,7 +125,7 @@ impl App {
     }
 
     pub fn down_select(&mut self) {
-        if self.selected_file > self.files.len() - 1 {
+        if self.selected_file >= self.files.len() - 1 {
             self.selected_file = self.files.len() - 1;
         } else {
             self.selected_file += 1;
