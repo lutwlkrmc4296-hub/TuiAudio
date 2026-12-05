@@ -20,17 +20,44 @@ pub struct App {
 
     //current_dirのファイルパスをまとめとくやつ
     pub files: Vec<PathBuf>,
+
+    //画面に表示するファイル名(上限数は後で決める。)
+    pub display: Vec<String>,
 }
 
 impl App {
     pub fn new() -> Self {
+        let current_dir = audio_dir().unwrap_or_else(|| home_dir().unwrap());
+        let files = App::get_pathes(&current_dir);
+        let display = App::make_display(&files);
         Self {
             quit: false,
-            current_dir: audio_dir().unwrap_or_else(|| home_dir().unwrap()),
+            current_dir,
             selected_file: 0,
             playing_file: None,
-            files: App::get_pathes(&audio_dir().unwrap_or_else(|| home_dir().unwrap())),
+            files,
+            display,
         }
+    }
+
+    //made by claude
+    fn path_to_name(path: &Path) -> String {
+        path.file_name() // Option<&OsStr>
+            .map(|n| n.to_string_lossy().into_owned()) // Cow<str> -> String
+            .unwrap_or_default() // None なら空文字
+    }
+    pub fn make_display(files: &[PathBuf]) -> Vec<String> {
+        files
+            .iter()
+            .map(|p| {
+                let name = App::path_to_name(p);
+                if p.is_dir() {
+                    format!("{}/", name)
+                } else {
+                    name
+                }
+            })
+            .collect()
     }
 
     pub fn tick(&self) {}
@@ -49,11 +76,14 @@ impl App {
         if self.files[self.selected_file].is_file() {
             //play
             //情報を流し込むようなデザインにしたい。案はない。
-            //パイプから名前を入れて表示する的な?
+            //パイプから名前を入れて表示する的な。
+
             todo!()
         } else if self.files[self.selected_file].is_dir() {
             //move directory
-            todo!()
+
+            self.files = App::get_pathes(&self.current_dir);
+            self.display = App::make_display(&self.files);
         } else {
             unimplemented!()
         }
@@ -66,8 +96,6 @@ impl App {
         for entry in path.read_dir().expect("read_dir call failed").flatten() {
             files.push(entry.path());
         }
-
-        //これって配列初期化されてないからディレクトリ移動しても情報残ったまんま?
         files
     }
 
@@ -77,7 +105,7 @@ impl App {
     }
 
     pub fn down_select(&mut self) {
-        if self.selected_file > self.files.len() {
+        if self.selected_file > self.files.len() - 1 {
             self.selected_file = self.files.len();
         } else {
             self.selected_file += 1;
