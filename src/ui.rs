@@ -15,7 +15,7 @@ struct ui {
 
 //ここ整理したい。
 //レンダリングする内容をstructでまとめる?
-pub fn render(app: &App, frame: &mut Frame) {
+pub fn render(app: &mut App, frame: &mut Frame) {
     //area setting
     let [explorer_area, info_area] = Layout::horizontal([Constraint::Fill(3), Constraint::Fill(4)])
         .spacing(Spacing::Overlap(4))
@@ -32,7 +32,9 @@ pub fn render(app: &App, frame: &mut Frame) {
     let exproler = List::new(app.display.clone())
         .block(Block::bordered().title(app.current_dir.display().to_string()))
         .style(theme)
-        .highlight_symbol(">");
+        .highlight_style(Style::new().reversed())
+        .highlight_symbol("> ")
+        .scroll_padding(4);
 
     let infos = Paragraph::new(i.to_string()).block(
         Block::bordered()
@@ -48,6 +50,6 @@ pub fn render(app: &App, frame: &mut Frame) {
     );
 
     //render
-    frame.render_widget(exproler, explorer_area);
+    frame.render_stateful_widget(exproler, explorer_area, &mut app.list_state);
     frame.render_widget(infos, info_area);
 }
