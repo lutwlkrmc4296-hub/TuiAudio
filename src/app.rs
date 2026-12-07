@@ -1,5 +1,6 @@
 //内部の状態とかを保持しておく構造体
 use dirs::{audio_dir, home_dir};
+use ratatui::widgets::ListState;
 use std::path::{Path, PathBuf};
 
 #[derive(Default)]
@@ -13,7 +14,7 @@ pub struct App {
     pub current_dir: PathBuf,
 
     //カーソルを合わせてるファイル
-    pub selected_file: usize,
+    pub list_state: ListState,
 
     //enterを押して現在再生しているファイル
     pub playing_file: Option<PathBuf>,
@@ -30,10 +31,12 @@ impl App {
         let current_dir = audio_dir().unwrap_or_else(|| home_dir().unwrap());
         let files = App::get_pathes(&current_dir);
         let display = App::make_display(&files);
+        let mut list_state = ListState::default();
+        list_state.select(if files.is_empty() { None } else { Some(0) });
         Self {
             quit: false,
             current_dir,
-            selected_file: 0,
+            list_state: list_state,
             playing_file: None,
             files,
             display,
@@ -74,16 +77,19 @@ impl App {
     }
 
     pub fn enter_dir(&mut self) {
-        if self.files[self.selected_file].is_file() {
+        let Some(i) = self.list_state.selected() else {
+            return;
+        };
+        if self.files[i].is_file() {
             //play
             //情報を流し込むようなデザインにしたい。案はない。
             //パイプから名前を入れて表示する的な。
 
             todo!()
-        } else if self.files[self.selected_file].is_dir() {
+        } else if self.files[i].is_dir() {
             //move directory
 
-            self.current_dir = self.files[self.selected_file].clone(); //なぜかcloneが必要
+            self.current_dir = self.files[i].clone(); //なぜかcloneが必要
             self.move_dir();
         } else {
             unimplemented!()
@@ -91,7 +97,7 @@ impl App {
     }
 
     fn move_dir(&mut self) {
-        self.selected_file = 0;
+        self.list_state.select_first();
         self.files = App::get_pathes(&self.current_dir);
         self.sort();
         self.display = App::make_display(&self.files.clone());
@@ -125,18 +131,10 @@ impl App {
     }
 
     pub fn down_select(&mut self) {
-        if self.selected_file >= self.files.len() - 1 {
-            self.selected_file = self.files.len() - 1;
-        } else {
-            self.selected_file += 1;
-        }
+        self.list_state.select_next();
     }
 
     pub fn up_select(&mut self) {
-        if self.selected_file < 1 {
-            self.selected_file = 0;
-        } else {
-            self.selected_file -= 1;
-        }
+        self.list_state.select_previous();
     }
 }
