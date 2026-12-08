@@ -92,7 +92,7 @@ impl App {
             self.current_dir = self.files[i].clone(); //なぜかcloneが必要
             self.move_dir();
         } else {
-            unimplemented!()
+            unimplemented!("unknown files selected")
         }
     }
 

@@ -36,6 +36,7 @@ impl UI {
     pub fn render(self, app: &mut App, frame: &mut Frame) {
         //colour theme
 
+        //ここ修正する。
         let Some(i) = app.list_state.selected() else {
             return;
         };
