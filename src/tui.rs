@@ -14,7 +14,8 @@ use ratatui::crossterm::{
 
 pub type CrosstermTerminal = ratatui::Terminal<ratatui::backend::CrosstermBackend<std::io::Stderr>>;
 
-use crate::{app::App, event::EventHandler, ui};
+use crate::{app::App, event::EventHandler, ui::UI};
+
 //----------------------------------------------
 
 pub struct Tui {
@@ -59,8 +60,11 @@ impl Tui {
 
     //terminal.drawをラッピング。
     pub fn draw(&mut self, app: &mut App) -> Result<()> {
-        //
-        self.terminal.draw(|frame| ui::render(app, frame))?;
+        self.terminal.draw(|frame| {
+            let ui = UI::new(frame);
+
+            ui.render(app, frame);
+        })?;
         Ok(())
     }
 }

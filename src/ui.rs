@@ -7,49 +7,62 @@ use ratatui::{
 
 use crate::app::App;
 
-struct ui {
-    exproler_area: Rect,
-    Info_area: Rect,
+pub struct UI {
+    explorer_area: Rect,
+    info_area: Rect,
     theme: Style,
 }
 
-//ここ整理したい。
-//レンダリングする内容をstructでまとめる?
-pub fn render(app: &mut App, frame: &mut Frame) {
-    //area setting
-    let [explorer_area, info_area] = Layout::horizontal([Constraint::Fill(3), Constraint::Fill(4)])
-        .spacing(Spacing::Overlap(4))
-        .areas(frame.area());
+impl UI {
+    pub fn new(frame: &Frame) -> Self {
+        //area setting
+        let [explorer_area, info_area] =
+            Layout::horizontal([Constraint::Fill(3), Constraint::Fill(4)])
+                .spacing(Spacing::Overlap(4))
+                .areas(frame.area());
 
-    //colour theme
-    let theme = Style::default().fg(Color::Green);
+        //color theme
+        let theme = Style::default().fg(Color::Green);
 
-    let Some(i) = app.list_state.selected() else {
-        return;
-    };
+        Self {
+            explorer_area,
+            info_area,
+            theme,
+        }
+    }
 
-    //content
-    let exproler = List::new(app.display.clone())
-        .block(Block::bordered().title(app.current_dir.display().to_string()))
-        .style(theme)
-        .highlight_style(Style::new().reversed())
-        .highlight_symbol("> ")
-        .scroll_padding(4);
+    //ここ整理したい。
+    //レンダリングする内容をstructでまとめる?
+    pub fn render(self, app: &mut App, frame: &mut Frame) {
+        //colour theme
 
-    let infos = Paragraph::new(i.to_string()).block(
-        Block::bordered()
-            .title(
-                app.files
-                    .get(i)
-                    .and_then(|p| p.file_name())
-                    .map(|n| n.to_string_lossy().into_owned())
-                    .unwrap_or_default(),
-            )
-            .border_style(theme)
-            .border_type(ratatui::widgets::BorderType::Thick),
-    );
+        let Some(i) = app.list_state.selected() else {
+            return;
+        };
 
-    //render
-    frame.render_stateful_widget(exproler, explorer_area, &mut app.list_state);
-    frame.render_widget(infos, info_area);
+        //content
+        let exproler = List::new(app.display.clone())
+            .block(Block::bordered().title(app.current_dir.display().to_string()))
+            .style(self.theme)
+            .highlight_style(Style::new().reversed())
+            .highlight_symbol("> ")
+            .scroll_padding(4);
+
+        let infos = Paragraph::new(i.to_string()).block(
+            Block::bordered()
+                .title(
+                    app.files
+                        .get(i)
+                        .and_then(|p| p.file_name())
+                        .map(|n| n.to_string_lossy().into_owned())
+                        .unwrap_or_default(),
+                )
+                .border_style(self.theme)
+                .border_type(ratatui::widgets::BorderType::Thick),
+        );
+
+        //render
+        frame.render_stateful_widget(exproler, self.explorer_area, &mut app.list_state);
+        frame.render_widget(infos, self.info_area);
+    }
 }
