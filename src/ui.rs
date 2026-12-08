@@ -1,3 +1,5 @@
+use std::vec;
+
 use ratatui::{
     Frame,
     layout::{Constraint, Layout, Rect, Spacing},
@@ -18,11 +20,11 @@ impl UI {
         //area setting
         let [explorer_area, info_area] =
             Layout::horizontal([Constraint::Fill(3), Constraint::Fill(4)])
-                .spacing(Spacing::Overlap(4))
+                .spacing(Spacing::Overlap(0))
                 .areas(frame.area());
 
         //color theme
-        let theme = Style::default().fg(Color::Green);
+        let theme = Style::default().fg(Color::White);
 
         Self {
             explorer_area,
@@ -34,30 +36,38 @@ impl UI {
     //ここ整理したい。
     //レンダリングする内容をstructでまとめる?
     pub fn render(self, app: &mut App, frame: &mut Frame) {
-        //colour theme
-
         //ここ修正する。
-        let Some(i) = app.list_state.selected() else {
-            return;
+        let selected = app.list_state.selected();
+
+        let filename = selected
+            .and_then(|i| app.files.get(i))
+            .and_then(|p| p.file_name())
+            .map(|n| n.to_string_lossy().into_owned())
+            .unwrap_or_default();
+
+        let dir_name = app
+            .current_dir
+            .file_name()
+            .map(|p| p.to_string_lossy().into_owned())
+            .unwrap_or("!unknown filename!".to_string());
+
+        let filenames = if app.display.is_empty() {
+            vec!["no files".to_string()]
+        } else {
+            app.display.clone()
         };
 
         //content
-        let exproler = List::new(app.display.clone())
+        let exproler = List::new(filenames)
             .block(Block::bordered().title(app.current_dir.display().to_string()))
             .style(self.theme)
             .highlight_style(Style::new().reversed())
             .highlight_symbol("> ")
             .scroll_padding(4);
 
-        let infos = Paragraph::new(i.to_string()).block(
+        let infos = Paragraph::new(filename.clone()).centered().block(
             Block::bordered()
-                .title(
-                    app.files
-                        .get(i)
-                        .and_then(|p| p.file_name())
-                        .map(|n| n.to_string_lossy().into_owned())
-                        .unwrap_or_default(),
-                )
+                .title(dir_name)
                 .border_style(self.theme)
                 .border_type(ratatui::widgets::BorderType::Thick),
         );

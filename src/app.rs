@@ -36,7 +36,7 @@ impl App {
         Self {
             quit: false,
             current_dir,
-            list_state: list_state,
+            list_state,
             playing_file: None,
             files,
             display,
