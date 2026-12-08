@@ -1,7 +1,11 @@
 //内部の状態とかを保持しておく構造体
 use dirs::{audio_dir, home_dir};
 use ratatui::widgets::ListState;
-use std::path::{Path, PathBuf};
+use std::{
+    fs::File,
+    io::BufReader,
+    path::{Path, PathBuf},
+};
 
 #[derive(Default)]
 pub struct App {
@@ -80,12 +84,27 @@ impl App {
         let Some(i) = self.list_state.selected() else {
             return;
         };
+
+        if self.files.is_empty() {
+            return;
+        }
+
         if self.files[i].is_file() {
             //play
             //情報を流し込むようなデザインにしたい。案はない。
             //パイプから名前を入れて表示する的な。
 
-            todo!()
+            let handle =
+                rodio::DeviceSinkBuilder::open_default_sink().expect("open default audio stream");
+            let player = rodio::Player::connect_new(handle.mixer());
+
+            let file = BufReader::new(File::open(&self.files[i]).unwrap());
+
+            let source = rodio::Decoder::try_from(file).unwrap();
+
+            player.append(source);
+
+            player.sleep_until_end();
         } else if self.files[i].is_dir() {
             //move directory
 
