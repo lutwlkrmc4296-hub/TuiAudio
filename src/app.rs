@@ -1,13 +1,14 @@
+use color_eyre::eyre::{Ok, Result};
 //内部の状態とかを保持しておく構造体
 use dirs::{audio_dir, home_dir};
 use ratatui::widgets::ListState;
+use rodio::{MixerDeviceSink, Player};
 use std::{
     fs::File,
     io::BufReader,
     path::{Path, PathBuf},
 };
 
-#[derive(Default)]
 pub struct App {
     //appの変数をアプリ内で変更出来たら面白そう。
     //マイクラのコマンド的な。
@@ -28,23 +29,35 @@ pub struct App {
 
     //画面に表示するファイル名(上限数は後で決める。)
     pub display: Vec<String>,
+
+    //rodio
+    #[allow(dead_code)]
+    handle: MixerDeviceSink,
+
+    player: Player,
 }
 
 impl App {
-    pub fn new() -> Self {
+    pub fn new() -> Result<Self> {
         let current_dir = audio_dir().unwrap_or_else(|| home_dir().unwrap());
         let files = App::get_pathes(&current_dir);
         let display = App::make_display(&files);
         let mut list_state = ListState::default();
+        let handle =
+            rodio::DeviceSinkBuilder::open_default_sink().expect("open default audio stream");
+        let player = rodio::Player::connect_new(handle.mixer());
         list_state.select(if files.is_empty() { None } else { Some(0) });
-        Self {
+
+        Ok(Self {
             quit: false,
             current_dir,
             list_state,
             playing_file: None,
             files,
             display,
-        }
+            handle,
+            player,
+        })
     }
 
     //made by claude
@@ -94,17 +107,11 @@ impl App {
             //情報を流し込むようなデザインにしたい。案はない。
             //パイプから名前を入れて表示する的な。
 
-            let handle =
-                rodio::DeviceSinkBuilder::open_default_sink().expect("open default audio stream");
-            let player = rodio::Player::connect_new(handle.mixer());
-
             let file = BufReader::new(File::open(&self.files[i]).unwrap());
 
             let source = rodio::Decoder::try_from(file).unwrap();
 
-            player.append(source);
-
-            player.sleep_until_end();
+            self.player.append(source);
         } else if self.files[i].is_dir() {
             //move directory
 

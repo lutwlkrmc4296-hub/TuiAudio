@@ -24,7 +24,7 @@ fn main() -> Result<()> {
     color_eyre::install()?;
 
     //construct App struct
-    let mut app = App::new();
+    let mut app = App::new()?;
 
     //initialize struct
     let backend = CrosstermBackend::new(std::io::stderr());
