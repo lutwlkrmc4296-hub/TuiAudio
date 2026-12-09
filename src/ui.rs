@@ -1,5 +1,3 @@
-use std::vec;
-
 use ratatui::{
     Frame,
     layout::{Constraint, Layout, Rect, Spacing},
@@ -7,7 +5,7 @@ use ratatui::{
     widgets::{Block, List, Paragraph},
 };
 
-use crate::app::App;
+use crate::{app::App, browser::Browser};
 
 pub struct UI {
     explorer_area: Rect,
@@ -35,31 +33,31 @@ impl UI {
 
     //ここ整理したい。
     //レンダリングする内容をstructでまとめる?
-    pub fn render(self, app: &mut App, frame: &mut Frame) {
+    pub fn render(self, browser: &mut Browser, _app: &mut App, frame: &mut Frame) {
         //ここ修正する。
-        let selected = app.list_state.selected();
+        let selected = browser.list_state.selected();
 
         let filename = selected
-            .and_then(|i| app.files.get(i))
+            .and_then(|i| browser.files.get(i))
             .and_then(|p| p.file_name())
             .map(|n| n.to_string_lossy().into_owned())
             .unwrap_or_default();
 
-        let dir_name = app
+        let dir_name = browser
             .current_dir
             .file_name()
             .map(|p| p.to_string_lossy().into_owned())
             .unwrap_or("!unknown filename!".to_string());
 
-        let filenames = if app.display.is_empty() {
+        let filenames = if browser.display.is_empty() {
             vec!["no files".to_string()]
         } else {
-            app.display.clone()
+            browser.display.clone()
         };
 
         //content
         let exproler = List::new(filenames)
-            .block(Block::bordered().title(app.current_dir.display().to_string()))
+            .block(Block::bordered().title(browser.current_dir.display().to_string()))
             .style(self.theme)
             .highlight_style(Style::new().reversed())
             .highlight_symbol("> ")
@@ -73,7 +71,7 @@ impl UI {
         );
 
         //render
-        frame.render_stateful_widget(exproler, self.explorer_area, &mut app.list_state);
+        frame.render_stateful_widget(exproler, self.explorer_area, &mut browser.list_state);
         frame.render_widget(infos, self.info_area);
     }
 }

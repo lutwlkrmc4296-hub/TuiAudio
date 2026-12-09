@@ -9,6 +9,8 @@ pub mod ui;
 
 pub mod action;
 
+pub mod browser;
+
 //------------------------------------
 //use crates
 
@@ -17,6 +19,7 @@ use ratatui::{Terminal, backend::CrosstermBackend};
 
 //use other files
 use app::App;
+use browser::Browser;
 use event::{Event, EventHandler};
 use tui::Tui;
 
@@ -25,6 +28,7 @@ fn main() -> Result<()> {
 
     //construct App struct
     let mut app = App::new()?;
+    let mut browser = Browser::new();
 
     //initialize struct
     let backend = CrosstermBackend::new(std::io::stderr());
@@ -35,19 +39,19 @@ fn main() -> Result<()> {
 
     //ソートするタイミングがわからん
     //初期化するとき、更新するときにソートするかも
-    app.sort();
+    browser.sort();
 
     //set panic_hook and raw_mode
     tui.enter()?;
 
     while !app.quit {
         //描画実行
-        tui.draw(&mut app)?;
+        tui.draw(&mut browser, &mut app)?;
 
         match tui.events.next()? {
             //キーの入力以外受け付けない。
             Event::Tick => {}
-            Event::Key(key_event) => action::action(&mut app, key_event),
+            Event::Key(key_event) => action::action(&mut browser, &mut app, key_event),
             Event::Mouse(_) => {}
             Event::Resize(_, _) => {}
         }
