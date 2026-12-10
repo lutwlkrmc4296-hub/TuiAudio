@@ -65,15 +65,38 @@ impl App {
         self.quit = true;
     }
 
-    pub fn play(&self, path: &Path) {
-        //play
+    pub fn play(&self, files: &[PathBuf], index: usize) {
         //情報を流し込むようなデザインにしたい。案はない。
         //パイプから名前を入れて表示する的な。
 
-        let file = BufReader::new(File::open(path).unwrap());
+        if self.playing_file.is_some() {
+            //すでに入ってるキューを初期化
+            self.player.clear();
+        }
 
-        let source = rodio::Decoder::try_from(file).unwrap();
+        //indexは選んだファイルの位置
+        for file in &files[index..] {
+            let path = file;
 
-        self.player.append(source);
+            let file = match File::open(path) {
+                Ok(path) => path,
+                Err(_) => {
+                    continue;
+                }
+            };
+
+            let filebuf = BufReader::new(file);
+
+            let source = match rodio::Decoder::try_from(filebuf) {
+                Ok(source) => source,
+                Err(_) => {
+                    continue;
+                }
+            };
+
+            self.player.append(source);
+        }
+
+        self.player.play();
     }
 }

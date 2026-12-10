@@ -59,7 +59,7 @@ impl Browser {
         if self.files[i].is_dir() {
             self.enter_dir(&path);
         } else if self.files[i].is_file() {
-            app.play(&path);
+            app.play(&self.files, i);
         }
     }
 

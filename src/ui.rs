@@ -11,6 +11,7 @@ pub struct UI {
     explorer_area: Rect,
     info_area: Rect,
     no_file_message: Rect,
+    #[allow(dead_code)]
     inner_info: Rect,
     theme: Style,
 }
