@@ -18,7 +18,7 @@ pub fn action(browser: &mut Browser, app: &mut App, key_event: KeyEvent) {
             browser.up_select();
         }
         KeyCode::Char('l') => {
-            browser.enter_dir(app);
+            browser.selected(app);
         }
         _ => {}
     };

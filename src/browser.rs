@@ -1,10 +1,6 @@
 use dirs::{audio_dir, home_dir};
 use ratatui::widgets::ListState;
-use std::{
-    fs::File,
-    io::BufReader,
-    path::{Path, PathBuf},
-};
+use std::path::{Path, PathBuf};
 
 use crate::app::App;
 
@@ -45,33 +41,31 @@ impl Browser {
         }
     }
 
-    pub fn enter_dir(&mut self, app: &App) {
+    pub fn selected(&mut self, app: &App) {
+        if self.files.is_empty() {
+            //ディレクトリ内のファイル数が0の時の処理
+            return;
+        }
+
         let Some(i) = self.list_state.selected() else {
+            // 選んでるファイルのindexを取得
+            //Noneならここでreturn
             return;
         };
 
-        if self.files.is_empty() {
-            return;
+        //selected path
+        let path = self.files[i].clone();
+
+        if self.files[i].is_dir() {
+            self.enter_dir(&path);
+        } else if self.files[i].is_file() {
+            app.play(&path);
         }
+    }
 
-        if self.files[i].is_file() {
-            //play
-            //情報を流し込むようなデザインにしたい。案はない。
-            //パイプから名前を入れて表示する的な。
-
-            let file = BufReader::new(File::open(&self.files[i]).unwrap());
-
-            let source = rodio::Decoder::try_from(file).unwrap();
-
-            app.player.append(source);
-        } else if self.files[i].is_dir() {
-            //move directory
-
-            self.current_dir = self.files[i].clone(); //なぜかcloneが必要
-            self.move_dir();
-        } else {
-            unimplemented!("unknown files selected")
-        }
+    pub fn enter_dir(&mut self, path: &Path) {
+        self.current_dir = path.to_path_buf();
+        self.move_dir();
     }
 
     fn move_dir(&mut self) {
@@ -105,5 +99,11 @@ impl Browser {
 
     pub fn up_select(&mut self) {
         self.list_state.select_previous();
+    }
+}
+
+impl Default for Browser {
+    fn default() -> Self {
+        Self::new()
     }
 }
