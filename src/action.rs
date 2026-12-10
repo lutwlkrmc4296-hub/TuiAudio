@@ -20,6 +20,7 @@ pub fn action(browser: &mut Browser, app: &mut App, key_event: KeyEvent) {
         KeyCode::Char('l') => {
             browser.selected(app);
         }
+        KeyCode::Enter => {}
         _ => {}
     };
 }

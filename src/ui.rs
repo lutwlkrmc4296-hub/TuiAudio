@@ -10,16 +10,28 @@ use crate::{app::App, browser::Browser};
 pub struct UI {
     explorer_area: Rect,
     info_area: Rect,
+    no_file_message: Rect,
+    inner_info: Rect,
     theme: Style,
 }
 
 impl UI {
     pub fn new(frame: &Frame) -> Self {
         //area setting
+
+        //全体のエリアを取得したい
+        let block = Block::new();
+
         let [explorer_area, info_area] =
             Layout::horizontal([Constraint::Fill(3), Constraint::Fill(4)])
                 .spacing(Spacing::Overlap(0))
                 .areas(frame.area());
+
+        let no_file_message = block
+            .inner(explorer_area)
+            .centered_vertically(Constraint::Length(1));
+
+        let inner_info = block.inner(info_area);
 
         //color theme
         let theme = Style::default().fg(Color::White);
@@ -27,6 +39,8 @@ impl UI {
         Self {
             explorer_area,
             info_area,
+            no_file_message,
+            inner_info,
             theme,
         }
     }
@@ -49,14 +63,10 @@ impl UI {
             .map(|p| p.to_string_lossy().into_owned())
             .unwrap_or("!unknown filename!".to_string());
 
-        let filenames = if browser.display.is_empty() {
-            vec!["no files".to_string()]
-        } else {
-            browser.display.clone()
-        };
+        let filenames = browser.display.clone();
 
         //content
-        let exproler = List::new(filenames)
+        let explorer = List::new(filenames)
             .block(Block::bordered().title(browser.current_dir.display().to_string()))
             .style(self.theme)
             .highlight_style(Style::new().reversed())
@@ -71,7 +81,12 @@ impl UI {
         );
 
         //render
-        frame.render_stateful_widget(exproler, self.explorer_area, &mut browser.list_state);
+        frame.render_stateful_widget(explorer, self.explorer_area, &mut browser.list_state);
+
+        if browser.display.is_empty() {
+            frame.render_widget(Paragraph::new("no files!").centered(), self.no_file_message);
+        }
+
         frame.render_widget(infos, self.info_area);
     }
 }
