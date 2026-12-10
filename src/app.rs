@@ -62,15 +62,6 @@ impl App {
         self.quit = true;
     }
 
-    pub fn is_audio(path: &Path) -> bool {
-        //made by claude
-        //拡張子がwav,m4aのどちらかであることを確認するメソッド
-        path.extension()
-            .and_then(|e| e.to_str())
-            .map(|e| e.eq_ignore_ascii_case("wav") || e.eq_ignore_ascii_case("m4a"))
-            .unwrap_or(false)
-    }
-
     pub fn play(&self, path: &Path) {
         //play
         //情報を流し込むようなデザインにしたい。案はない。

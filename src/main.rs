@@ -39,7 +39,6 @@ fn main() -> Result<()> {
 
     //ソートするタイミングがわからん
     //初期化するとき、更新するときにソートするかも
-    browser.sort();
 
     //set panic_hook and raw_mode
     tui.enter()?;

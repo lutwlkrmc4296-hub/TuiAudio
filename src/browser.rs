@@ -19,13 +19,14 @@ pub struct Browser {
     pub display: Vec<String>,
 }
 impl Browser {
+    #[allow(clippy::new_without_default)] //Browserにdefaultを生やせだのとかのwarnが出るので抑える。
     pub fn new() -> Self {
         let current_dir = audio_dir().unwrap_or_else(|| home_dir().unwrap());
         let mut files = Browser::get_pathes(&current_dir);
+        files.sort();
         let display = App::make_display(&files);
         let mut list_state = ListState::default();
         list_state.select(if files.is_empty() { None } else { Some(0) });
-        files.sort();
         Self {
             current_dir,
             list_state,
@@ -34,6 +35,8 @@ impl Browser {
             display,
         }
     }
+
+    //when h is pressed
     pub fn back_dir(&mut self) {
         if let Some(parent) = self.current_dir.parent() {
             self.current_dir = parent.to_path_buf();
@@ -41,6 +44,7 @@ impl Browser {
         }
     }
 
+    //when l is pressed
     pub fn selected(&mut self, app: &App) {
         if self.files.is_empty() {
             //ディレクトリ内のファイル数が0の時の処理
@@ -48,14 +52,14 @@ impl Browser {
         }
 
         let Some(i) = self.list_state.selected() else {
-            // 選んでるファイルのindexを取得
-            //Noneならここでreturn
+            //選んでるファイルのindexを取得
             return;
         };
 
         //selected path
         let path = self.files[i].clone();
 
+        //lはディレクトリ移動と再生の二つの役割を持てる。
         if self.files[i].is_dir() {
             self.enter_dir(&path);
         } else if self.files[i].is_file() {
@@ -63,7 +67,19 @@ impl Browser {
         }
     }
 
-    pub fn enter_dir(&mut self, path: &Path) {
+    //when j is pressed
+    pub fn down_select(&mut self) {
+        self.list_state.select_next();
+    }
+
+    //when k is pressed
+    pub fn up_select(&mut self) {
+        self.list_state.select_previous();
+    }
+
+    //-----------------private functions------------------------
+
+    fn enter_dir(&mut self, path: &Path) {
         self.current_dir = path.to_path_buf();
         self.move_dir();
     }
@@ -75,35 +91,37 @@ impl Browser {
         self.display = App::make_display(&self.files.clone());
     }
 
-    pub fn get_pathes(path: &Path) -> Vec<PathBuf> {
+    fn get_pathes(path: &Path) -> Vec<PathBuf> {
         let mut files: Vec<PathBuf> = vec![];
 
         //std::path::PathBufのdocsにあるread_dirのexampleそのまんま
+        //↑if letでちょっとだけ包んだ
 
-        for entry in path.read_dir().expect("read_dir call failed").flatten() {
-            let p = entry.path();
-            if p.is_dir() || App::is_audio(&p) {
-                files.push(entry.path());
+        //permissionの確認
+        if let Ok(path) = path.read_dir() {
+            //filesにpathをプッシュしまくる。permission errorの奴は通ってこれないはず。
+            for entry in path.flatten() {
+                let p = entry.path();
+                if p.is_dir() || Browser::is_audio(&p) {
+                    files.push(entry.path());
+                }
             }
         }
+
         files
     }
-    pub fn sort(&mut self) {
+
+    fn is_audio(path: &Path) -> bool {
+        //made by claude
+        //拡張子がwav,m4aのどちらかであることを確認するメソッド
+        path.extension()
+            .and_then(|e| e.to_str())
+            .map(|e| e.eq_ignore_ascii_case("wav") || e.eq_ignore_ascii_case("m4a"))
+            .unwrap_or(false)
+    }
+
+    fn sort(&mut self) {
         // i wanna make function to choose sort type
         self.files.sort();
-    }
-
-    pub fn down_select(&mut self) {
-        self.list_state.select_next();
-    }
-
-    pub fn up_select(&mut self) {
-        self.list_state.select_previous();
-    }
-}
-
-impl Default for Browser {
-    fn default() -> Self {
-        Self::new()
     }
 }
