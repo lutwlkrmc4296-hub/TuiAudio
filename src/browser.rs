@@ -9,9 +9,6 @@ pub struct Browser {
     //カーソルを合わせてるファイル
     pub list_state: ListState,
 
-    //enterを押して現在再生しているファイル
-    pub playing_file: Option<PathBuf>,
-
     //current_dirのファイルパスをまとめとくやつ
     pub files: Vec<PathBuf>,
 
@@ -30,7 +27,6 @@ impl Browser {
         Self {
             current_dir,
             list_state,
-            playing_file: None,
             files,
             display,
         }

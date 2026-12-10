@@ -34,6 +34,7 @@ impl UI {
         let inner_info = block.inner(info_area);
 
         //color theme
+        //app.rsのほうが適してるかも
         let theme = Style::default().fg(Color::White);
 
         Self {

@@ -15,6 +15,9 @@ pub struct App {
     //manage loop continue
     pub quit: bool,
 
+    //enterを押して現在再生しているファイル
+    pub playing_file: Option<PathBuf>,
+
     //rodio
     #[allow(dead_code)]
     handle: MixerDeviceSink,
@@ -30,7 +33,7 @@ impl App {
 
         Ok(Self {
             quit: false,
-
+            playing_file: None,
             handle,
             player,
         })
