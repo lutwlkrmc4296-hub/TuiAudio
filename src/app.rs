@@ -62,6 +62,7 @@ impl App {
     pub fn tick(&self) {}
 
     pub fn quit(&mut self) {
+        self.player.clear();
         self.quit = true;
     }
 
@@ -89,7 +90,8 @@ impl App {
 
             let source = match rodio::Decoder::try_from(filebuf) {
                 Ok(source) => source,
-                Err(_) => {
+                Err(e) => {
+                    println!("decode failed: {:?}: {e} / {e:?}", path);
                     continue;
                 }
             };

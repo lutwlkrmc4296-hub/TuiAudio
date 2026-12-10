@@ -1,7 +1,7 @@
 use ratatui::{
     Frame,
     layout::{Constraint, Layout, Rect, Spacing},
-    style::{Color, Style},
+    style::{Color, Style, Stylize},
     widgets::{Block, List, Paragraph},
 };
 
@@ -13,6 +13,8 @@ pub struct UI {
     no_file_message: Rect,
     #[allow(dead_code)]
     inner_info: Rect,
+    //header_area: Rect,
+    //footer_area: Rect,
     theme: Style,
 }
 
@@ -21,11 +23,11 @@ impl UI {
         //area setting
 
         //全体のエリアを取得したい
-        let block = Block::new();
+        let block = Block::new().bg(Color::DarkGray);
 
         let [explorer_area, info_area] =
             Layout::horizontal([Constraint::Fill(3), Constraint::Fill(4)])
-                .spacing(Spacing::Overlap(0))
+                .spacing(Spacing::Overlap(4))
                 .areas(frame.area());
 
         let no_file_message = block
@@ -82,7 +84,7 @@ impl UI {
                 .border_type(ratatui::widgets::BorderType::Thick),
         );
 
-        //render
+        //rendering
         frame.render_stateful_widget(explorer, self.explorer_area, &mut browser.list_state);
 
         if browser.display.is_empty() {
