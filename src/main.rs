@@ -14,8 +14,6 @@ pub mod browser;
 //------------------------------------
 //use crates
 
-use std::vec;
-
 use color_eyre::Result;
 use ratatui::{Terminal, backend::CrosstermBackend};
 
