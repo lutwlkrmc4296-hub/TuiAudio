@@ -1,20 +1,21 @@
 use ratatui::{
     Frame,
-    layout::{Constraint, Layout, Rect, Spacing},
-    style::{Color, Style, Stylize},
+    layout::{Constraint, Layout, Rect},
+    style::{Color, Style},
     widgets::{Block, List, Paragraph},
 };
 
 use crate::{app::App, browser::Browser};
 
 pub struct UI {
+    header_area: Rect,
+    body_area: Rect,
     explorer_area: Rect,
     info_area: Rect,
     no_file_message: Rect,
     #[allow(dead_code)]
     inner_info: Rect,
-    //header_area: Rect,
-    //footer_area: Rect,
+    footer_area: Rect,
     theme: Style,
 }
 
@@ -23,12 +24,17 @@ impl UI {
         //area setting
 
         //全体のエリアを取得したい
-        let block = Block::new().bg(Color::DarkGray);
+        let block = Block::new();
+
+        let [header_area, body_area, footer_area] = Layout::vertical([
+            Constraint::Length(3),
+            Constraint::Fill(1),
+            Constraint::Length(3),
+        ])
+        .areas(frame.area());
 
         let [explorer_area, info_area] =
-            Layout::horizontal([Constraint::Fill(3), Constraint::Fill(4)])
-                .spacing(Spacing::Overlap(4))
-                .areas(frame.area());
+            Layout::horizontal([Constraint::Fill(3), Constraint::Fill(4)]).areas(body_area);
 
         let no_file_message = block
             .inner(explorer_area)
@@ -41,17 +47,20 @@ impl UI {
         let theme = Style::default().fg(Color::White);
 
         Self {
+            header_area,
+            body_area,
             explorer_area,
             info_area,
             no_file_message,
             inner_info,
+            footer_area,
             theme,
         }
     }
 
     //ここ整理したい。
     //レンダリングする内容をstructでまとめる?
-    pub fn render(self, browser: &mut Browser, _app: &mut App, frame: &mut Frame) {
+    pub fn render(self, browser: &mut Browser, app: &mut App, frame: &mut Frame) {
         //ここ修正する。
         let selected = browser.list_state.selected();
 
@@ -70,6 +79,10 @@ impl UI {
         let filenames = browser.display.clone();
 
         //content
+
+        let header = Paragraph::new(app.now_playing())
+            .block(Block::bordered().title("GreyDisk").border_style(self.theme));
+
         let explorer = List::new(filenames)
             .block(Block::bordered().title(browser.current_dir.display().to_string()))
             .style(self.theme)
@@ -84,7 +97,13 @@ impl UI {
                 .border_type(ratatui::widgets::BorderType::Thick),
         );
 
+        let footer =
+            Paragraph::new("".to_string()).block(Block::bordered().border_style(self.theme));
+
         //rendering
+
+        frame.render_widget(header, self.header_area);
+
         frame.render_stateful_widget(explorer, self.explorer_area, &mut browser.list_state);
 
         if browser.display.is_empty() {
@@ -92,5 +111,7 @@ impl UI {
         }
 
         frame.render_widget(infos, self.info_area);
+
+        frame.render_widget(footer, self.footer_area);
     }
 }
