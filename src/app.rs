@@ -1,7 +1,7 @@
 use color_eyre::eyre::Result;
 //内部の状態とかを保持しておく構造体
 
-use rodio::{MixerDeviceSink, Player};
+use rodio::{Float, MixerDeviceSink, Player};
 use std::{
     fs::File,
     path::{Path, PathBuf},
@@ -15,11 +15,13 @@ pub struct App {
     //manage loop continue
     pub quit: bool,
 
-    //いま再生してるアルバムの名前がディレクトリ名であると仮定している。
+    //いま再生してるファイルの親ディレクトリ名がアルバム名であると仮定している。
     pub playing_album: Option<String>,
 
     //現在再生しているファイルたちの名前の配列
     pub queue: Vec<String>,
+
+    volume: Float,
 
     //rodio
     #[allow(dead_code)]
@@ -38,17 +40,12 @@ impl App {
             quit: false,
             playing_album: None,
             queue: vec![],
+            volume: 1.0,
             handle,
             player,
         })
     }
 
-    //made by claude
-    fn path_to_name(path: &Path) -> String {
-        path.file_name() // Option<&OsStr>
-            .map(|n| n.to_string_lossy().into_owned()) // Cow<str> -> String
-            .unwrap_or_default() // None なら空文字
-    }
     pub fn make_display(files: &[PathBuf]) -> Vec<String> {
         files
             .iter()
@@ -131,5 +128,28 @@ impl App {
     pub fn abandon(&mut self) {
         self.queue = vec![];
         self.player.clear();
+    }
+
+    pub fn lower_volume(&mut self) {
+        if self.volume < 0.0 {
+            self.volume -= 0.05;
+        }
+
+        self.player.set_volume(self.volume);
+    }
+
+    pub fn incre_volume(&mut self) {
+        if self.volume >= 1.2 {
+            self.volume += 0.05;
+        }
+
+        self.player.set_volume(self.volume);
+    }
+
+    //made by claude
+    fn path_to_name(path: &Path) -> String {
+        path.file_name() // Option<&OsStr>
+            .map(|n| n.to_string_lossy().into_owned()) // Cow<str> -> String
+            .unwrap_or_default() // None なら空文字
     }
 }

@@ -9,12 +9,17 @@ use crate::{app::App, browser::Browser};
 
 pub struct UI {
     header_area: Rect,
+    #[allow(dead_code)]
     body_area: Rect,
     explorer_area: Rect,
     info_area: Rect,
     no_file_message: Rect,
     #[allow(dead_code)]
     inner_info: Rect,
+    title_area: Rect,
+    jacket_area: Rect,
+    bar_area: Rect,
+    file_info_area: Rect,
     footer_area: Rect,
     theme: Style,
 }
@@ -22,8 +27,6 @@ pub struct UI {
 impl UI {
     pub fn new(frame: &Frame) -> Self {
         //area setting
-
-        //全体のエリアを取得したい
         let block = Block::new();
 
         let [header_area, body_area, footer_area] = Layout::vertical([
@@ -42,9 +45,18 @@ impl UI {
 
         let inner_info = block.inner(info_area);
 
+        let [title_area, jacket_area, bar_area, file_info_area] = Layout::vertical([
+            Constraint::Length(3),
+            Constraint::Fill(3),
+            Constraint::Fill(1),
+            Constraint::Length(3),
+        ])
+        .margin(1)
+        .areas(inner_info);
+
         //color theme
         //app.rsのほうが適してるかも
-        let theme = Style::default().fg(Color::White);
+        let theme = Style::default().fg(Color::Gray);
 
         Self {
             header_area,
@@ -53,6 +65,10 @@ impl UI {
             info_area,
             no_file_message,
             inner_info,
+            title_area,
+            jacket_area,
+            bar_area,
+            file_info_area,
             footer_area,
             theme,
         }
@@ -81,7 +97,7 @@ impl UI {
         //content
 
         let header = Paragraph::new(app.now_playing())
-            .block(Block::bordered().title("GreyDisk").border_style(self.theme));
+            .block(Block::bordered().title("GrayDisk").border_style(self.theme));
 
         let explorer = List::new(filenames)
             .block(Block::bordered().title(browser.current_dir.display().to_string()))
@@ -99,17 +115,14 @@ impl UI {
                 .centered()
                 .block(
                     Block::bordered()
-                        .title("")
+                        .title(app.playing_album.clone().unwrap_or_default())
                         .border_style(self.theme)
                         .border_type(ratatui::widgets::BorderType::Thick),
                 )
         };
 
-        let footer = Paragraph::new("".to_string()).block(
-            Block::bordered()
-                .border_style(self.theme)
-                .title("error message"),
-        );
+        let footer =
+            Paragraph::new("".to_string()).block(Block::bordered().border_style(self.theme));
 
         //rendering
 

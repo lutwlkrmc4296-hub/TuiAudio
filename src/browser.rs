@@ -61,6 +61,10 @@ impl Browser {
         if self.files[i].is_dir() {
             self.enter_dir(&path);
         } else if self.files[i].is_file() {
+            app.playing_album = self
+                .current_dir
+                .file_name()
+                .map(|p| p.to_string_lossy().to_string());
             app.play(&self.files, i);
         }
     }
