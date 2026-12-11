@@ -14,6 +14,8 @@ pub mod browser;
 //------------------------------------
 //use crates
 
+use std::vec;
+
 use color_eyre::Result;
 use ratatui::{Terminal, backend::CrosstermBackend};
 
@@ -57,6 +59,7 @@ fn main() -> Result<()> {
 
         if app.player.empty() {
             app.player.clear();
+            app.queue = vec![];
         }
     }
 

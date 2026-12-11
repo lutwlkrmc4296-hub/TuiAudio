@@ -29,7 +29,7 @@ impl UI {
         let [header_area, body_area, footer_area] = Layout::vertical([
             Constraint::Length(3),
             Constraint::Fill(1),
-            Constraint::Length(3),
+            Constraint::Length(5),
         ])
         .areas(frame.area());
 
