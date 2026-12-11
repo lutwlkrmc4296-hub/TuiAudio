@@ -41,7 +41,7 @@ impl Browser {
     }
 
     //when l is pressed
-    pub fn selected(&mut self, app: &App) {
+    pub fn selected(&mut self, app: &mut App) {
         if self.files.is_empty() {
             //ディレクトリ内のファイル数が0の時の処理
             return;

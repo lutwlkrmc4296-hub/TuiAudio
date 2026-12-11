@@ -6,6 +6,7 @@ use std::{
     fs::File,
     io::BufReader,
     path::{Path, PathBuf},
+    vec,
 };
 
 pub struct App {
@@ -16,7 +17,7 @@ pub struct App {
     pub quit: bool,
 
     //enterを押して現在再生しているファイル
-    pub playing_file: Option<PathBuf>,
+    pub queue: Vec<String>,
 
     //rodio
     #[allow(dead_code)]
@@ -33,7 +34,7 @@ impl App {
 
         Ok(Self {
             quit: false,
-            playing_file: None,
+            queue: vec![],
             handle,
             player,
         })
@@ -66,19 +67,18 @@ impl App {
         self.quit = true;
     }
 
-    pub fn play(&self, files: &[PathBuf], index: usize) {
+    pub fn play(&mut self, files: &[PathBuf], index: usize) {
         //情報を流し込むようなデザインにしたい。案はない。
         //パイプから名前を入れて表示する的な。
 
-        if self.playing_file.is_some() {
-            //すでに入ってるキューを初期化
-            self.player.clear();
-        }
+        //playされたら前にplayしてたやつを捨てる。
+        //読み込んだファイルがエラーだと曲が消えたまま
+        //エラーだったら今再生してる曲を再生したままにしたい。
+        self.queue = vec![];
+        self.player.clear();
 
         //indexは選んだファイルの位置
-        for file in &files[index..] {
-            let path = file;
-
+        for path in &files[index..] {
             let file = match File::open(path) {
                 Ok(path) => path,
                 Err(_) => {
@@ -91,14 +91,30 @@ impl App {
             let source = match rodio::Decoder::try_from(filebuf) {
                 Ok(source) => source,
                 Err(e) => {
+                    if path.is_dir() {
+                        continue;
+                    }
                     println!("decode failed: {:?}: {e} / {e:?}", path);
                     continue;
                 }
             };
 
+            self.queue.push(
+                path.file_name()
+                    .map(|f| f.to_string_lossy().into_owned())
+                    .unwrap(),
+            );
             self.player.append(source);
         }
 
         self.player.play();
+    }
+
+    pub fn now_playing(&mut self) -> String {
+        if self.player.len() == 0 {
+            return "Select your today's music!".to_string();
+        }
+
+        self.queue[self.queue.len() - self.player.len()].clone()
     }
 }

@@ -54,6 +54,10 @@ fn main() -> Result<()> {
             Event::Mouse(_) => {}
             Event::Resize(_, _) => {}
         }
+
+        if app.player.empty() {
+            app.player.clear();
+        }
     }
 
     tui.exit()?;
