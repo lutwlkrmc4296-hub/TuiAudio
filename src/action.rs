@@ -4,10 +4,19 @@ use crate::{app::App, browser::Browser};
 
 pub fn action(browser: &mut Browser, app: &mut App, key_event: KeyEvent) {
     match key_event.code {
+        //--------------------プレーヤー側の操作
         KeyCode::Esc | KeyCode::Char('q') | KeyCode::Char('Q') => app.quit(),
         KeyCode::Char('c') | KeyCode::Char('C') if key_event.modifiers == KeyModifiers::CONTROL => {
             app.quit()
         }
+        KeyCode::Char(' ') => {
+            app.pause();
+        }
+        KeyCode::Char('b') => {
+            app.abandon();
+        }
+
+        //---------------------エクスプローラー側の操作
         KeyCode::Char('h') => {
             browser.back_dir();
         }
@@ -17,9 +26,10 @@ pub fn action(browser: &mut Browser, app: &mut App, key_event: KeyEvent) {
         KeyCode::Char('k') => {
             browser.up_select();
         }
-        KeyCode::Char('l') | KeyCode::Enter | KeyCode::Char(' ') => {
+        KeyCode::Char('l') | KeyCode::Enter => {
             browser.selected(app);
         }
+
         _ => {}
     };
 }

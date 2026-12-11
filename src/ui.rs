@@ -90,15 +90,26 @@ impl UI {
             .highlight_symbol("> ")
             .scroll_padding(4);
 
-        let infos = Paragraph::new(filename.clone()).centered().block(
-            Block::bordered()
-                .title(dir_name)
-                .border_style(self.theme)
-                .border_type(ratatui::widgets::BorderType::Thick),
-        );
+        let infos = if app.player.empty() {
+            Paragraph::new(filename.clone())
+                .centered()
+                .block(Block::bordered().title(dir_name).border_style(self.theme))
+        } else {
+            Paragraph::new(app.queue[app.queue.len() - app.player.len()].clone())
+                .centered()
+                .block(
+                    Block::bordered()
+                        .title("")
+                        .border_style(self.theme)
+                        .border_type(ratatui::widgets::BorderType::Thick),
+                )
+        };
 
-        let footer =
-            Paragraph::new("".to_string()).block(Block::bordered().border_style(self.theme));
+        let footer = Paragraph::new("".to_string()).block(
+            Block::bordered()
+                .border_style(self.theme)
+                .title("error message"),
+        );
 
         //rendering
 

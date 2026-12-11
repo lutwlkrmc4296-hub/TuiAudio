@@ -58,10 +58,11 @@ fn main() -> Result<()> {
         }
 
         if app.player.empty() {
-            app.player.clear();
-            app.queue = vec![];
+            app.abandon();
         }
     }
+
+    app.abandon();
 
     tui.exit()?;
     Ok(())

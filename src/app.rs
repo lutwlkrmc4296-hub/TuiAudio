@@ -15,7 +15,10 @@ pub struct App {
     //manage loop continue
     pub quit: bool,
 
-    //enterを押して現在再生しているファイル
+    //いま再生してるアルバムの名前がディレクトリ名であると仮定している。
+    pub playing_album: Option<String>,
+
+    //現在再生しているファイルたちの名前の配列
     pub queue: Vec<String>,
 
     //rodio
@@ -33,6 +36,7 @@ impl App {
 
         Ok(Self {
             quit: false,
+            playing_album: None,
             queue: vec![],
             handle,
             player,
@@ -73,8 +77,7 @@ impl App {
         //playされたら前にplayしてたやつを捨てる。
         //読み込んだファイルがエラーだと曲が消えたまま
         //エラーだったら今再生してる曲を再生したままにしたい。
-        self.queue = vec![];
-        self.player.clear();
+        self.abandon();
 
         //indexは選んだファイルの位置
         for path in &files[index..] {
@@ -115,5 +118,18 @@ impl App {
         }
 
         self.queue[self.queue.len() - self.player.len()].clone()
+    }
+
+    pub fn pause(&self) {
+        if self.player.is_paused() {
+            self.player.play();
+        } else {
+            self.player.pause();
+        }
+    }
+
+    pub fn abandon(&mut self) {
+        self.queue = vec![];
+        self.player.clear();
     }
 }

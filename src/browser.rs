@@ -40,7 +40,7 @@ impl Browser {
         }
     }
 
-    //when l, space, enter is pressed
+    //when l, enter is pressed
     pub fn selected(&mut self, app: &mut App) {
         if self.files.is_empty() {
             //ディレクトリ内のファイル数が0の時の処理
@@ -49,6 +49,8 @@ impl Browser {
 
         let Some(i) = self.list_state.selected() else {
             //選んでるファイルのindexを取得
+            //ファイル数0は上ではじいてるのでここには来ないはず
+            //unwrapがなぜか効かない
             return;
         };
 
