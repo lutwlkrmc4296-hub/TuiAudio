@@ -4,7 +4,6 @@ use color_eyre::eyre::Result;
 use rodio::{MixerDeviceSink, Player};
 use std::{
     fs::File,
-    io::BufReader,
     path::{Path, PathBuf},
     vec,
 };
@@ -86,9 +85,9 @@ impl App {
                 }
             };
 
-            let filebuf = BufReader::new(file);
+            //let filebuf = BufReader::new(file); BufReaderで包んだやつをtry_fromに渡すと動かない。
 
-            let source = match rodio::Decoder::try_from(filebuf) {
+            let source = match rodio::Decoder::try_from(file) {
                 Ok(source) => source,
                 Err(e) => {
                     if path.is_dir() {
@@ -110,9 +109,9 @@ impl App {
         self.player.play();
     }
 
-    pub fn now_playing(&mut self) -> String {
+    pub fn now_playing(&self) -> String {
         if self.player.len() == 0 {
-            return "Select your today's music!".to_string();
+            return "Pick your music for today!".to_string();
         }
 
         self.queue[self.queue.len() - self.player.len()].clone()
