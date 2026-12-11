@@ -131,7 +131,7 @@ impl App {
     }
 
     pub fn lower_volume(&mut self) {
-        if self.volume < 0.0 {
+        if self.volume > 0.0 {
             self.volume -= 0.05;
         }
 
@@ -139,7 +139,7 @@ impl App {
     }
 
     pub fn incre_volume(&mut self) {
-        if self.volume >= 1.2 {
+        if self.volume <= 1.2 {
             self.volume += 0.05;
         }
 
