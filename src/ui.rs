@@ -51,10 +51,10 @@ impl UI {
         let [title_area, jacket_area, bar_area, file_info_area] = Layout::vertical([
             Constraint::Length(3),
             Constraint::Fill(3),
-            Constraint::Fill(1),
+            Constraint::Length(2),
             Constraint::Length(3),
         ])
-        .margin(1)
+        .margin(3)
         .areas(inner_info);
 
         //color theme
@@ -128,18 +128,13 @@ impl UI {
             let title = Paragraph::new(text!["\n", name]).centered();
 
             let ratio = match app.play_duration[index] {
-                Some(d) => {
-                    if d != 0.0 {
-                        app.player.get_pos().as_secs_f64() / d
-                    } else {
-                        0.0
-                    }
-                }
-                None => 0.0,
+                Some(d) if d != 0.0 => (app.player.get_pos().as_secs_f64() / d).clamp(0.0, 1.0),
+                _ => 0.0,
             };
             let bar = Gauge::default()
                 .block(Block::new().title("Playing"))
-                .gauge_style(Style::new().white().on_black().italic())
+                .gauge_style(Style::new().white().on_black())
+                .label("")
                 .ratio(ratio);
 
             frame.render_widget(infos, self.info_area);
