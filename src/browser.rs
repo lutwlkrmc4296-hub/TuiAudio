@@ -16,12 +16,13 @@ pub struct Browser {
     pub display: Vec<String>,
 }
 impl Browser {
-    #[allow(clippy::new_without_default)] //Browserにdefaultを生やせだのとかのwarnが出るので抑える。
+    //Browserにdefaultを生やせだのとかのwarnが出るので抑える。
+    #[allow(clippy::new_without_default)]
     pub fn new() -> Self {
         let current_dir = audio_dir().unwrap_or_else(|| home_dir().unwrap());
         let mut files = Browser::get_pathes(&current_dir);
         files.sort();
-        let display = App::make_display(&files);
+        let display = Browser::make_display(&files);
         let mut list_state = ListState::default();
         list_state.select(if files.is_empty() { None } else { Some(0) });
         Self {
@@ -65,6 +66,7 @@ impl Browser {
                 .current_dir
                 .file_name()
                 .map(|p| p.to_string_lossy().to_string());
+
             app.play(&self.files, i);
         }
     }
@@ -79,6 +81,21 @@ impl Browser {
         self.list_state.select_previous();
     }
 
+    //set displaying file name
+    pub fn make_display(files: &[PathBuf]) -> Vec<String> {
+        files
+            .iter()
+            .map(|p| {
+                let name = Browser::path_to_name(p);
+                if p.is_dir() {
+                    format!("/{}", name)
+                } else {
+                    name
+                }
+            })
+            .collect()
+    }
+
     //-----------------private functions------------------------
 
     fn enter_dir(&mut self, path: &Path) {
@@ -90,7 +107,7 @@ impl Browser {
         self.list_state.select_first();
         self.files = Browser::get_pathes(&self.current_dir);
         self.sort();
-        self.display = App::make_display(&self.files.clone());
+        self.display = Browser::make_display(&self.files.clone());
     }
 
     fn get_pathes(path: &Path) -> Vec<PathBuf> {
@@ -125,5 +142,13 @@ impl Browser {
     fn sort(&mut self) {
         // i wanna make function to choose sort type
         self.files.sort();
+    }
+
+    //made by claude
+    //convert path to String
+    fn path_to_name(path: &Path) -> String {
+        path.file_name() // Option<&OsStr>
+            .map(|n| n.to_string_lossy().into_owned()) // Cow<str> -> String
+            .unwrap_or_default() // None なら空文字
     }
 }

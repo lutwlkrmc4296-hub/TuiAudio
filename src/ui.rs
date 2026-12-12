@@ -1,8 +1,9 @@
 use ratatui::{
     Frame,
     layout::{Constraint, Layout, Rect},
+    macros::text,
     style::{Color, Style},
-    widgets::{Block, List, Paragraph},
+    widgets::{Block, Gauge, List, Paragraph},
 };
 
 use crate::{app::App, browser::Browser};
@@ -17,8 +18,10 @@ pub struct UI {
     #[allow(dead_code)]
     inner_info: Rect,
     title_area: Rect,
+    #[allow(dead_code)]
     jacket_area: Rect,
     bar_area: Rect,
+    #[allow(dead_code)]
     file_info_area: Rect,
     footer_area: Rect,
     theme: Style,
@@ -106,20 +109,43 @@ impl UI {
             .highlight_symbol("> ")
             .scroll_padding(4);
 
-        let infos = if app.player.empty() {
-            Paragraph::new(filename.clone())
+        if app.player.empty() {
+            let infos = Paragraph::new(filename.clone())
                 .centered()
-                .block(Block::bordered().title(dir_name).border_style(self.theme))
+                .block(Block::bordered().title(dir_name).border_style(self.theme));
+            frame.render_widget(infos, self.info_area);
         } else {
-            Paragraph::new(app.queue[app.queue.len() - app.player.len()].clone())
-                .centered()
-                .block(
-                    Block::bordered()
-                        .title(app.playing_album.clone().unwrap_or_default())
-                        .border_style(self.theme)
-                        .border_type(ratatui::widgets::BorderType::Thick),
-                )
-        };
+            let infos = Paragraph::new("").centered().block(
+                Block::bordered()
+                    .title(app.playing_album.clone().unwrap_or_default())
+                    .border_style(self.theme)
+                    .border_type(ratatui::widgets::BorderType::Thick),
+            );
+
+            let index = app.queue.len() - app.player.len();
+            let name = app.queue[index].clone();
+
+            let title = Paragraph::new(text!["\n", name]).centered();
+
+            let ratio = match app.play_duration[index] {
+                Some(d) => {
+                    if d != 0.0 {
+                        app.player.get_pos().as_secs_f64() / d
+                    } else {
+                        0.0
+                    }
+                }
+                None => 0.0,
+            };
+            let bar = Gauge::default()
+                .block(Block::new().title("Playing"))
+                .gauge_style(Style::new().white().on_black().italic())
+                .ratio(ratio);
+
+            frame.render_widget(infos, self.info_area);
+            frame.render_widget(title, self.title_area);
+            frame.render_widget(bar, self.bar_area);
+        }
 
         let footer =
             Paragraph::new("".to_string()).block(Block::bordered().border_style(self.theme));
@@ -133,8 +159,6 @@ impl UI {
         if browser.display.is_empty() {
             frame.render_widget(Paragraph::new("no files!").centered(), self.no_file_message);
         }
-
-        frame.render_widget(infos, self.info_area);
 
         frame.render_widget(footer, self.footer_area);
     }

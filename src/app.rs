@@ -1,12 +1,8 @@
 use color_eyre::eyre::Result;
 //内部の状態とかを保持しておく構造体
 
-use rodio::{Float, MixerDeviceSink, Player};
-use std::{
-    fs::File,
-    path::{Path, PathBuf},
-    vec,
-};
+use rodio::{Float, MixerDeviceSink, Player, Source};
+use std::{fs::File, path::PathBuf, vec};
 
 pub struct App {
     //appの変数をアプリ内で変更出来たら面白そう。
@@ -20,6 +16,8 @@ pub struct App {
 
     //現在再生しているファイルたちの名前の配列
     pub queue: Vec<String>,
+
+    pub play_duration: Vec<Option<f64>>,
 
     volume: Float,
 
@@ -40,31 +38,58 @@ impl App {
             quit: false,
             playing_album: None,
             queue: vec![],
+            play_duration: vec![],
             volume: 1.0,
             handle,
             player,
         })
     }
 
-    pub fn make_display(files: &[PathBuf]) -> Vec<String> {
-        files
-            .iter()
-            .map(|p| {
-                let name = App::path_to_name(p);
-                if p.is_dir() {
-                    format!("/{}", name)
-                } else {
-                    name
-                }
-            })
-            .collect()
-    }
-
     pub fn tick(&self) {}
 
+    //when q is pressed
     pub fn quit(&mut self) {
         self.player.clear();
         self.quit = true;
+    }
+
+    //when space is pressed
+    pub fn pause(&self) {
+        if self.player.is_paused() {
+            self.player.play();
+        } else {
+            self.player.pause();
+        }
+    }
+
+    //when b is pressed
+    pub fn abandon(&mut self) {
+        self.queue = vec![];
+        self.play_duration = vec![];
+        self.player.clear();
+    }
+
+    //when n is pressed
+    pub fn lower_volume(&mut self) {
+        self.volume = (self.volume - 0.05).clamp(0.0, 1.0);
+
+        self.player.set_volume(self.volume);
+    }
+
+    //when p is pressed
+    pub fn incre_volume(&mut self) {
+        self.volume = (self.volume + 0.05).clamp(0.0, 1.0);
+
+        self.player.set_volume(self.volume);
+    }
+
+    //get the name of playing file
+    pub fn now_playing(&self) -> String {
+        if self.player.len() == 0 {
+            return "Pick your music for today!".to_string();
+        }
+
+        self.queue[self.queue.len() - self.player.len()].clone()
     }
 
     pub fn play(&mut self, files: &[PathBuf], index: usize) {
@@ -103,53 +128,12 @@ impl App {
                     .map(|f| f.to_string_lossy().into_owned())
                     .unwrap(),
             );
+
+            self.play_duration
+                .push(source.total_duration().map(|d| d.as_secs_f64()));
             self.player.append(source);
         }
 
         self.player.play();
-    }
-
-    pub fn now_playing(&self) -> String {
-        if self.player.len() == 0 {
-            return "Pick your music for today!".to_string();
-        }
-
-        self.queue[self.queue.len() - self.player.len()].clone()
-    }
-
-    pub fn pause(&self) {
-        if self.player.is_paused() {
-            self.player.play();
-        } else {
-            self.player.pause();
-        }
-    }
-
-    pub fn abandon(&mut self) {
-        self.queue = vec![];
-        self.player.clear();
-    }
-
-    pub fn lower_volume(&mut self) {
-        if self.volume > 0.0 {
-            self.volume -= 0.05;
-        }
-
-        self.player.set_volume(self.volume);
-    }
-
-    pub fn incre_volume(&mut self) {
-        if self.volume <= 1.2 {
-            self.volume += 0.05;
-        }
-
-        self.player.set_volume(self.volume);
-    }
-
-    //made by claude
-    fn path_to_name(path: &Path) -> String {
-        path.file_name() // Option<&OsStr>
-            .map(|n| n.to_string_lossy().into_owned()) // Cow<str> -> String
-            .unwrap_or_default() // None なら空文字
     }
 }
