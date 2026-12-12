@@ -100,7 +100,7 @@ impl UI {
         //content
 
         let header = Paragraph::new(app.now_playing())
-            .block(Block::bordered().title("GrayDisk").border_style(self.theme));
+            .block(Block::bordered().title("GrayDisc").border_style(self.theme));
 
         let explorer = List::new(filenames)
             .block(Block::bordered().title(browser.current_dir.display().to_string()))

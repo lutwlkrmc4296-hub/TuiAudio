@@ -30,8 +30,7 @@ pub struct App {
 
 impl App {
     pub fn new() -> Result<Self> {
-        let handle =
-            rodio::DeviceSinkBuilder::open_default_sink().expect("open default audio stream");
+        let handle = rodio::DeviceSinkBuilder::open_default_sink()?;
         let player = rodio::Player::connect_new(handle.mixer());
 
         Ok(Self {
